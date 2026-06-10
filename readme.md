@@ -1,8 +1,23 @@
+# Mini Machine Learning Library & Autograd Engine
 
+A machine learning framework built entirely from scratch in Python, featuring classical ML algorithms, neural networks, automatic differentiation, optimization algorithms, and model evaluation utilities.
+
+## Key Features
+
+- Reverse-mode automatic differentiation
+- Neural network framework
+- SGD and Adam optimizers
+- Logistic Regression
+- Perceptron
+- Ridge Regression
+- Bayesian Regression
+- Gaussian & Bernoulli Naive Bayes
+- K-Fold Cross Validation
+- Polynomial & Gaussian Feature Transformations
+- Fashion-MNIST and Spambase experiments
 
 Folder structure
 
-```
 Final_BoilerPlate/
 │
 ├── data/                              # Datasets
