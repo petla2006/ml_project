@@ -1,140 +1,231 @@
+# Mini ML Library from Scratch
 
+A lightweight machine learning library implemented **from scratch in Python** without relying on high-level machine learning frameworks such as scikit-learn or PyTorch for model implementations. The project includes classical machine learning algorithms, preprocessing utilities, model selection techniques, and a custom neural network framework with automatic differentiation.
 
-Folder structure
+This repository was developed as part of a Machine Learning course capstone project and demonstrates the implementation of core ML algorithms from first principles.
 
-```
+---
+
+## Features
+
+### Linear Models
+
+* Logistic Regression
+* Least Squares Classifier
+* Ridge Regression
+* Bayesian Regression
+* Perceptron
+
+### Naive Bayes
+
+* Gaussian Naive Bayes
+* Bernoulli Naive Bayes
+
+### Neural Networks
+
+* Custom Automatic Differentiation Engine
+* Modular Neural Network Layers
+* Optimizers
+* Loss Functions
+* Multi-Layer Perceptron (MLP)
+
+### Preprocessing
+
+* Standard Scaling
+* Gaussian Basis Features
+* Polynomial Features
+
+### Model Selection
+
+* Train/Test Split
+* K-Fold Cross Validation
+
+### Utilities
+
+* Computational Graph Visualization using Graphviz
+
+---
+
+# Project Structure
+
+```text
 Final_BoilerPlate/
 │
-├── data/                              # Datasets
+├── data/
 │
-├── my_ml_lib/                         
-│   ├── __init__.py
-│   │
-│   ├── datasets/                     
-│   │   ├── __init__.py
-│   │   ├── _loaders.py
-│   │   └── _synthetic.py
-│   │
-│   ├── linear_models/                 
-│   │   ├── __init__.py
-│   │   ├── classification/
-│   │   │   ├── __init__.py
-│   │   │   ├── logistic.py
-│   │   │   ├── least_squares.py
-│   │   │   └── perceptron.py
-│   │   └── regression/
-│   │       ├── __init__.py
-│   │       ├── ridge.py
-│   │       └── bayes.py
-│   │
-│   ├── model_selection/               # Data splitting and CV
-│   │   ├── __init__.py
-│   │   ├── _split.py
-│   │   └── _kfold.py
-│   │
-│   ├── naive_bayes/                   # Naive Bayes models
-│   │   ├── __init__.py
-│   │   ├── _bnb.py
-│   │   └── _gnb.py
-│   │
-│   ├── nn/                            # Neural network + autograd engine
-│   │   ├── __init__.py
-│   │   ├── autograd.py
-│   │   ├── losses.py
-│   │   ├── optim.py
-│   │   └── modules/                   # Subdirectory for nn layers
-│   │       ├── __init__.py
-│   │       ├── base.py
-│   │       ├── linear.py
-│   │       ├── activations.py
-│   │       └── containers.py
-│   │
-│   ├── preprocessing/                 # Feature transformers
-│   │   ├── __init__.py
-│   │   ├── _data.py
-│   │   ├── _gaussian.py
-│   │   └── _polynomial.py
-│   │
-|── visualize.py                   # Graphviz computation graph helper
+├── my_ml_lib/
+│   ├── datasets/
+│   ├── linear_models/
+│   ├── model_selection/
+│   ├── naive_bayes/
+│   ├── nn/
+│   ├── preprocessing/
+│   └── visualize.py
 │
-├── saved_models/                     
-│   ├── mlp_256_best_ep10.npz
-│   
-├── capstone_showdown.ipynb            # Problem 5 - Fashion MNIST
-├── run_spam_experiment.py             # Problem 3 - Spambase experiment
-├── create_best_model.py               # Autograder entry point
-├── README.md                          # Instructions and model info
-├── tiny_mlp_graph.py                  
+├── saved_models/
+│
+├── capstone_showdown.ipynb
+├── run_spam_experiment.py
+├── create_best_model.py
+├── tiny_mlp_graph.py
+└── README.md
+```
 
+---
 
+# Installation
 
+Clone the repository:
 
- Install Dependencies
+```bash
+git clone <repository-url>
+cd Final_BoilerPlate
+```
 
+Install the required dependency:
+
+```bash
 pip install graphviz
+```
 
+---
 
-If we run:
+# Running the Spambase Experiment
 
+Run:
+
+```bash
 python run_spam_experiment.py
+```
 
-This will:
+This script:
 
- Load the Spambase dataset
- Apply StandardScaler
- Perform 5-Fold Cross-Validation
- Tune the L2 regularization strength
- Output best $\alpha$, train/test errors for raw and standardized features
+* Loads the Spambase dataset
+* Applies Standard Scaling
+* Performs 5-Fold Cross Validation
+* Tunes the L2 regularization strength
+* Evaluates Logistic Regression on raw and standardized features
 
-Expected Output
+### Expected Output
 
 | Preprocessing | Best α | Train Error | Test Error |
-|  ------------ |  ----  |  ---------  | --------   |
-| Raw           |  0.01  |    0.2491   |   0.2196   |
-| Standardized  |  0.01  |    0.0842   |   0.0946   |
+| ------------- | ------ | ----------: | ---------: |
+| Raw           | 0.01   |      0.2491 |     0.2196 |
+| Standardized  | 0.01   |      0.0842 |     0.0946 |
 
+---
 
-If we run this in Jupyter Notebook:
+# Running the Fashion-MNIST Experiments
 
+Launch the notebook:
+
+```bash
 jupyter notebook capstone_showdown.ipynb
+```
 
+The notebook performs the complete training pipeline:
 
-This notebook:
+* Loads Fashion-MNIST
+* Splits the dataset into Train, Validation, and Test sets
+* Trains multiple classification models
+* Tunes hyperparameters
+* Plots training loss curves
+* Compares model performance
+* Saves trained models
 
-* Loads and splits Fashion-MNIST (train/val/test)
-* Trains and tunes the following models:
+Implemented models include:
 
-  1. One-vs-Rest Logistic Regression
-  2. Softmax Regression (Raw)
-  3. Softmax + Gaussian Basis Features
-  4. Multi-Layer Perceptron (MLP)
- Plots loss curves
- Generates a final accuracy comparison table
- Saves trained models under `/saved_models/`
+1. One-vs-Rest Logistic Regression
+2. Softmax Regression
+3. Softmax Regression with Gaussian Basis Features
+4. Multi-Layer Perceptron (MLP)
 
+---
 
+# Best Model
 
-The best model from all experiments was the **MLP** trained using our custom autograd engine.
+The best-performing model across all experiments was the custom Multi-Layer Perceptron implemented using the project's autograd engine.
 
-Architecture:
+### Architecture
 
-[784 → 256 → ReLU → 128 → ReLU → 10]
+```text
+784 → 256 → ReLU → 128 → ReLU → 10
+```
 
+Validation Accuracy
 
-File:
+```text
+87.84%
+```
 
+Saved model:
+
+```text
+saved_models/mlp_256_best_ep10.npz
+```
+
+---
+
+# Autograder Interface
+
+The file
+
+```text
 create_best_model.py
+```
 
-Function required by autograder:
+contains the function
 
-python
+```python
 def initialize_best_model():
-    
-    Returns an untrained instance of the best model architecture.
-    Must match the saved model 'saved_models/best_model.npz'
-    
+    """
+    Returns an untrained instance of the best-performing model
+    architecture used during training.
+    """
+```
 
+The returned architecture matches the saved model weights stored in the `saved_models/` directory.
 
- All random seeds are fixed for reproducibility (`random_state=42`).
- Gaussian feature transformations were memory-intensive and tuned carefully.
- The MLP achieved best generalization (val acc = 0.8784).
+---
+
+# Reproducibility
+
+To ensure reproducible experiments:
+
+* Fixed random seed (`random_state = 42`)
+* Deterministic dataset splitting
+* Saved trained model weights
+* Consistent evaluation pipeline
+
+---
+
+# Technologies Used
+
+* Python
+* NumPy
+* Matplotlib
+* Graphviz
+
+---
+
+# Future Improvements
+
+* Support for Convolutional Neural Networks (CNNs)
+* Additional optimization algorithms
+* More activation functions
+* Batch Normalization
+* Dropout
+* Additional datasets
+* Model serialization utilities
+* Unit tests and documentation
+
+---
+
+# Repository Highlights
+
+* Machine Learning algorithms implemented from scratch
+* Custom automatic differentiation engine
+* Modular neural network framework
+* Cross-validation and hyperparameter tuning
+* End-to-end Fashion-MNIST classification pipeline
+* Clean and reusable project structure
