@@ -20,11 +20,10 @@ A machine learning framework built entirely from scratch in Python, featuring cl
 - K-Fold Cross Validation
 - Polynomial & Gaussian Feature Transformations
 - Fashion-MNIST and Spambase experiments
->>>>>>> c1e3965c54b26bafdfd7f9be376b62740375eaac
+
 
 This repository was developed as part of a Machine Learning course capstone project and demonstrates the implementation of core ML algorithms from first principles.
 
-<<<<<<< HEAD
 ---
 
 ## Features
@@ -71,7 +70,7 @@ This repository was developed as part of a Machine Learning course capstone proj
 
 ```text
 =======
->>>>>>> c1e3965c54b26bafdfd7f9be376b62740375eaac
+
 Final_BoilerPlate/
 │
 ├── data/
