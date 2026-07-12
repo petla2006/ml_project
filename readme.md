@@ -1,9 +1,30 @@
+<<<<<<< HEAD
 # Mini ML Library from Scratch
 
 A lightweight machine learning library implemented **from scratch in Python** without relying on high-level machine learning frameworks such as scikit-learn or PyTorch for model implementations. The project includes classical machine learning algorithms, preprocessing utilities, model selection techniques, and a custom neural network framework with automatic differentiation.
+=======
+# Mini Machine Learning Library & Autograd Engine
+
+A machine learning framework built entirely from scratch in Python, featuring classical ML algorithms, neural networks, automatic differentiation, optimization algorithms, and model evaluation utilities.
+
+## Key Features
+
+- Reverse-mode automatic differentiation
+- Neural network framework
+- SGD and Adam optimizers
+- Logistic Regression
+- Perceptron
+- Ridge Regression
+- Bayesian Regression
+- Gaussian & Bernoulli Naive Bayes
+- K-Fold Cross Validation
+- Polynomial & Gaussian Feature Transformations
+- Fashion-MNIST and Spambase experiments
+>>>>>>> c1e3965c54b26bafdfd7f9be376b62740375eaac
 
 This repository was developed as part of a Machine Learning course capstone project and demonstrates the implementation of core ML algorithms from first principles.
 
+<<<<<<< HEAD
 ---
 
 ## Features
@@ -49,6 +70,8 @@ This repository was developed as part of a Machine Learning course capstone proj
 # Project Structure
 
 ```text
+=======
+>>>>>>> c1e3965c54b26bafdfd7f9be376b62740375eaac
 Final_BoilerPlate/
 │
 ├── data/
